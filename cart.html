@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELYS1UM | Your Cart</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/bootstrap.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <style>
+    body {
+      background-color: #fafafa;
+    }
+
+    .cart-container {
+      max-width: 1000px;
+      margin: 50px auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+    }
+
+    .cart-title {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 30px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #eee;
+      padding: 15px 0;
+    }
+
+    .cart-item img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .cart-details {
+      flex-grow: 1;
+      margin-left: 20px;
+    }
+
+    .cart-details h5 {
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .cart-details p {
+      margin: 0;
+      color: #777;
+    }
+
+    .btn-remove {
+      background-color: #dc3545;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn-remove:hover {
+      background-color: #b02a37;
+    }
+
+    .cart-summary {
+      text-align: right;
+      margin-top: 30px;
+    }
+
+    .cart-summary h4 {
+      font-weight: 600;
+      font-size: 1.3rem;
+    }
+
+    .checkout-btn {
+      background: #212529;
+      color: #fff;
+      padding: 10px 25px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+
+    .checkout-btn:hover {
+      background: #000;
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 50px 0;
+      font-size: 1.2rem;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hero_area">
+    <!-- Header -->
+    <header class="header_section">
+      <nav class="navbar navbar-expand-lg custom_nav-container">
+        <a class="navbar-brand" href="index.html">
+          <span>ELYS1UM</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse"
+          data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+          aria-expanded="false" aria-label="Toggle navigation">
+          <span class=""></span>
+        </button>
+
+        <div class="collapse navbar-collapse innerpage_navbar" id="navbarSupportedContent">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="why.html">Why Us</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            <li class="nav-item active">
+              <a class="nav-link" href="cart.html">
+                <i class="fa fa-shopping-cart" aria-hidden="true"></i> Cart
+                <span class="cart-count"
+                  style="background:#ff5e00;color:#fff;padding:2px 6px;border-radius:50%;font-size:12px;margin-left:5px;">0</span>
+              </a>
+            </li>
+          </ul>
+          <div class="user_option">
+            <a href="login.html"><i class="fa fa-user" aria-hidden="true"></i> <span>Login</span></a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Cart Section -->
+    <section class="cart-container">
+      <h2 class="cart-title">Your Shopping Cart</h2>
+      <div id="cart-items"></div>
+
+      <div class="cart-summary">
+        <h4>Total: <span id="cart-total">Rs. 0</span></h4>
+        <button class="checkout-btn" id="checkout-btn">Proceed to Payment</button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <section class="info_section layout_padding2-top">
+      <div class="social_container">
+        <div class="social_box">
+          <a href="#"><i class="fa fa-facebook"></i></a>
+          <a href="#"><i class="fa fa-instagram"></i></a>
+          <a href="#"><i class="fa fa-twitter"></i></a>
+          <a href="#"><i class="fa fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="info_container">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-6 col-lg-3">
+              <h6>ABOUT US</h6>
+              <p>ELYS1UM creates expressive streetwear for dreamers and doers.</p>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <h6>NEED HELP</h6>
+              <p>Support: Mon–Fri, 9 AM–5 PM<br>Weekend 10 AM–6 PM</p>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <h6>CONTACT</h6>
+              <p>Email: support@elys1um.com<br>Instagram: @elys1um.store</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- JS -->
+  <script src="js/jquery-3.4.1.min.js"></script>
+  <script src="js/bootstrap.js"></script>
+  <script>
+    // Load and render cart items
+    const cartContainer = document.getElementById("cart-items");
+    const totalEl = document.getElementById("cart-total");
+
+    function loadCart() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const countEl = document.querySelector(".cart-count");
+      if (countEl) countEl.innerText = cart.length;
+
+      cartContainer.innerHTML = "";
+      let total = 0;
+
+      if (cart.length === 0) {
+        cartContainer.innerHTML = '<p class="empty-cart">🛍️ Your cart is empty!</p>';
+        totalEl.innerText = "Rs. 0";
+        return;
+      }
+
+      cart.forEach((item, index) => {
+        const price = parseInt(item.price.replace(/[^0-9]/g, ""));
+        total += price;
+
+        const div = document.createElement("div");
+        div.classList.add("cart-item");
+        div.innerHTML = `
+          <img src="${item.image}" alt="${item.name}">
+          <div class="cart-details">
+            <h5>${item.name}</h5>
+            <p>Size: ${item.size}</p>
+            <p>Price: ${item.price}</p>
+          </div>
+          <button class="btn-remove" onclick="removeItem(${index})">Remove</button>
+        `;
+        cartContainer.appendChild(div);
+      });
+
+      totalEl.innerText = "Rs. " + total;
+    }
+
+    function removeItem(index) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      loadCart();
+    }
+
+    document.getElementById("checkout-btn").addEventListener("click", () => {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+      window.location.href = "payment.html";
+    });
+
+    loadCart();
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ELYS1UM | Login</title>
+  <link rel="stylesheet" href="css/bootstrap.css" />
+  <link rel="stylesheet" href="css/signup.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="hero_area">
+    <header class="header_section">
+      <nav class="navbar navbar-expand-lg custom_nav-container">
+        <a class="navbar-brand" href="index.html"><span>ELYS1UM</span></a>
+      </nav>
+    </header>
+
+    <section class="form_section">
+      <div class="form_container">
+        <h2>Login to Your Account</h2>
+        <form id="login-form" onsubmit="return false;">
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" class="form-control" placeholder="Enter your email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" class="form-control" placeholder="Enter your password" required />
+          </div>
+
+          <div class="form-group text-center">
+            <!-- keep id for compatibility, form.js will find login-btn or .submit-btn -->
+            <button type="button" id="login-btn" class="btn btn-primary">Login</button>
+          </div>
+        </form>
+
+        <p class="text-center">Don’t have an account? <a href="signup.html">Signup</a></p>
+      </div>
+
+      <div class="alert-box" style="display:none;"><p class="alert-msg"></p></div>
+    </section>
+  </div>
+
+  <!-- shared form logic -->
+  <script src="js/form.js"></script>
+  <script src="js/token.js"></script>
+</body>
+</html>

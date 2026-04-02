@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ELYS1UM | Signup</title>
+  <link rel="stylesheet" href="css/signup.css" />
+</head>
+<body>
+  <img src="images/loader.gif" class="loader" alt="" style="display:none;">
+
+  <div class="alert-box" style="display:none;">
+    <img src="images/error.png" class="alert-img" alt="">
+    <p class="alert-msg">Error message</p>
+  </div>
+
+  <div class="container">
+    <img src="images/logo.png" class="logo" alt="ELYS1UM">
+    <div>
+      <input type="text" id="name" placeholder="Name" autocomplete="off">
+      <input type="email" id="email" placeholder="Email" autocomplete="off">
+      <input type="password" id="password" placeholder="Password" autocomplete="off">
+      <input type="text" id="number" placeholder="Phone number" autocomplete="off">
+      <input type="checkbox" id="terms-and-cond" checked>
+      <label for="terms-and-cond">Agree to our <a href="#">terms & conditions</a></label>
+      <br>
+      <input type="checkbox" id="notification">
+      <label for="notification">Receive upcoming offers and events mails</label>
+      <button class="submit-btn">Create Account</button>
+    </div>
+
+    <a href="login.html" class="link">Already have an account? Log in here</a>
+  </div>
+
+  <script src="js/form.js"></script>
+  <script src="js/token.js"></script>
+</body>
+</html>
